@@ -18,7 +18,7 @@
         "symfony/dependency-injection": "^3.4|^4.3|^5|^6.4",
         "symfony/property-access": "^3.4|^4.3|^5|^6.4",
         "pagerfanta/pagerfanta": "^1.0.5|^2.0",
-        "psr/log": "^1.0",
+        "psr/log": "^1.0 || ^2.0",
         "ruflin/elastica": "^5.3.5|^6.1.1"
     },
     "require-dev": {
