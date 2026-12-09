@@ -11,12 +11,19 @@
 
 namespace FOS\ElasticaBundle\Persister;
 
-use Symfony\Component\DependencyInjection\ContainerAwareInterface;
-use Symfony\Component\DependencyInjection\ContainerAwareTrait;
+use Symfony\Component\DependencyInjection\ContainerInterface;
 
-final class PagerPersisterRegistry implements ContainerAwareInterface
+final class PagerPersisterRegistry
 {
-    use ContainerAwareTrait;
+    /**
+     * @var ContainerInterface|null
+     */
+    private $container;
+
+    public function setContainer(?ContainerInterface $container = null): void
+    {
+        $this->container = $container;
+    }
 
     /** 
      * @var string[]

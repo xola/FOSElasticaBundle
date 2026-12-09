@@ -11,15 +11,22 @@
 
 namespace FOS\ElasticaBundle\Provider;
 
-use Symfony\Component\DependencyInjection\ContainerAwareInterface;
-use Symfony\Component\DependencyInjection\ContainerAwareTrait;
+use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * References persistence providers for each index and type.
  */
-class PagerProviderRegistry implements ContainerAwareInterface
+class PagerProviderRegistry
 {
-    use ContainerAwareTrait;
+    /**
+     * @var ContainerInterface|null
+     */
+    private $container;
+
+    public function setContainer(?ContainerInterface $container = null): void
+    {
+        $this->container = $container;
+    }
 
     /** @var array */
     private $providers = [];
